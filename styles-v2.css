@@ -305,6 +305,9 @@ th{background:var(--sand-200) !important;color:var(--ink-900) !important}
 #como-llegar .meta strong{color:var(--sun-400)}
 #como-llegar .route-card::before{display:none}
 #como-llegar .route-icon{display:none}
+#como-llegar .route-title{display:flex;align-items:center;gap:var(--s3);flex-wrap:nowrap;min-width:0}
+#como-llegar .route-title h3{white-space:nowrap;font-size:1.05rem}
+#como-llegar .route-tag{margin-top:0;white-space:nowrap;font-size:.72rem;padding:.2rem .5rem}
 .btn,.navlinks .btn.nav-cta{font-family:var(--font-body)}
 @media (max-width:900px){.nav-item.has-sub > a{display:block}}
 
