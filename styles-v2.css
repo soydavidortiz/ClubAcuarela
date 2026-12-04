@@ -315,6 +315,16 @@ th{background:var(--sand-200) !important;color:var(--ink-900) !important}
 #como-llegar .route-cards-grid .route-card{margin:0}
 #como-llegar .route-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:2px;padding:var(--s5)}
 @media (max-width:1100px){#como-llegar .route-cards-grid{grid-template-columns:1fr}}
+@media (max-width:760px){
+  #como-llegar h2{font-size:clamp(2rem,8vw,2.6rem)}
+  #como-llegar .route-cards-grid{gap:var(--s3);margin-top:var(--s3)}
+  #como-llegar .route-card{padding:var(--s4)}
+  #como-llegar .route-title{flex-wrap:wrap;gap:var(--s2)}
+  #como-llegar .route-title h3{white-space:normal;font-size:1.02rem}
+  #como-llegar .route-tag{white-space:normal;font-size:.7rem;padding:.18rem .45rem}
+  #como-llegar .route-points li{font-size:.92rem;line-height:1.5}
+  #como-llegar .reel-media video{max-width:100%}
+}
 #como-llegar .route-title h3{color:#fff;font-size:1.12rem}
 #como-llegar .route-tag{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
 #como-llegar .route-points li{color:rgba(255,255,255,.86);border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:var(--s3)}
