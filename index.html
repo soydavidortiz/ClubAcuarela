@@ -6,7 +6,7 @@
   <title>Acuarela Cajasan | Naturaleza, lago y descanso en la Mesa de los Santos</title>
   <meta name="description" content="Vive Acuarela Cajasan: hotel, camping, lago, aquaparque, planes todo incluido y experiencias en la Mesa de los Santos. Reserva tu escapada.">
   <link rel="stylesheet" href="styles.css?v=video2">
-  <link rel="stylesheet" href="styles-v2.css?v=12">
+  <link rel="stylesheet" href="styles-v2.css?v=14">
 </head>
 <body>
   <header class="site-header inner" id="siteHeader">
@@ -37,13 +37,14 @@
       <div class="slide active slide-video">
         <div class="slide-bg slide-bg-video">
           <div class="video-cover">
-            <iframe id="heroYoutube" src="https://www.youtube.com/embed/cO-kauPU5OY?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&enablejsapi=1" title="Video Acuarela Cajasan" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe id="heroYoutube" src="https://www.youtube.com/embed/cO-kauPU5OY?autoplay=1&mute=1&controls=1&rel=0&playsinline=1&enablejsapi=1" title="Video Acuarela Cajasan" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
+          <div class="video-poster" id="heroVideoPoster"><img src="assets/pc/club-acuarela-8432ce06.webp" alt="Acuarela Cajasan"></div>
         </div>
         <div class="video-facade" id="heroVideoFacade">
-          <button type="button" class="video-play" id="heroVideoPlay" aria-label="Reproducir el video de Acuarela">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <span>Reproducir video</span>
+          <button type="button" class="video-play" id="heroVideoPlay" aria-label="Reproducir o pausar el video de Acuarela">
+            <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
           </button>
         </div>
       </div>
@@ -358,39 +359,53 @@
       var heroPlayer;
       var facade = document.getElementById('heroVideoFacade');
       var playBtn = document.getElementById('heroVideoPlay');
+      var poster = document.getElementById('heroVideoPoster');
       window.heroVideoIsPlaying = false;
 
-      function hideFacade(){ if(facade) facade.classList.add('is-hidden'); }
-      function showFacade(){ if(facade) facade.classList.remove('is-hidden'); }
-
-      function playHero(e){
-        if(e){ e.preventDefault(); e.stopPropagation(); }
-        try{
-          if(heroPlayer && typeof heroPlayer.setVolume === 'function'){ heroPlayer.setVolume(30); }
-          if(heroPlayer && typeof heroPlayer.unMute === 'function'){ heroPlayer.unMute(); }
-          if(heroPlayer && typeof heroPlayer.playVideo === 'function'){ heroPlayer.playVideo(); }
-        }catch(err){}
-        hideFacade();
+      function hidePoster(){ if(poster) poster.classList.add('is-hidden'); }
+      function showPoster(){ if(poster) poster.classList.remove('is-hidden'); }
+      function setPlayingUI(playing){
+        if(facade) facade.classList.toggle('is-playing', !!playing);
+        if(playing) hidePoster();
+        else showPoster();
       }
-
-      function updatePlayingState(state){
-        var playing = (state === 1 || state === 3); // PLAYING or BUFFERING
-        window.heroVideoIsPlaying = !!playing;
-        if (playing) hideFacade();
-        if (typeof window.heroSliderSync === 'function') window.heroSliderSync();
-        if (state === 0 && typeof window.heroSliderNext === 'function') { window.heroSliderNext(); } // ended
-      }
-      function setHeroVolume(){
+      function enableSound(){
         try{
           if(heroPlayer && typeof heroPlayer.setVolume === 'function'){ heroPlayer.setVolume(30); }
           if(heroPlayer && typeof heroPlayer.unMute === 'function'){ heroPlayer.unMute(); }
         }catch(e){}
       }
+      function toggleHero(e){
+        if(e){ e.preventDefault(); e.stopPropagation(); }
+        if(!heroPlayer) return;
+        try{
+          var st = heroPlayer.getPlayerState ? heroPlayer.getPlayerState() : -1;
+          if(st === 1){ heroPlayer.pauseVideo(); }
+          else { enableSound(); heroPlayer.playVideo(); }
+        }catch(err){}
+      }
+
+      function updatePlayingState(state){
+        var playing = (state === 1 || state === 3); // PLAYING or BUFFERING
+        window.heroVideoIsPlaying = !!playing;
+        setPlayingUI(playing);
+        if (typeof window.heroSliderSync === 'function') window.heroSliderSync();
+        // Si quedó en pausa/cued por la política de autoplay, intentar arrancar en silencio
+        if ((state === 5 || state === -1) && heroPlayer && heroPlayer.playVideo){
+          try{ heroPlayer.mute(); heroPlayer.playVideo(); }catch(e){}
+        }
+        if (state === 0 && typeof window.heroSliderNext === 'function') { window.heroSliderNext(); } // ended
+      }
+      function setHeroVolume(){
+        enableSound();
+      }
       window.heroPauseVideo = function(){
         try{ if(heroPlayer && typeof heroPlayer.pauseVideo === 'function') heroPlayer.pauseVideo(); }catch(e){}
-        showFacade();
+        setPlayingUI(false);
       };
-      window.heroShowFacade = showFacade;
+      window.heroShowFacade = function(){ setPlayingUI(false); };
+      document.addEventListener('pointerdown', enableSound, { once: true });
+      document.addEventListener('keydown', enableSound, { once: true });
       window.onYouTubeIframeAPIReady = function(){
         var prev = window._prevYTReady;
         if(typeof prev === 'function'){ try{ prev(); }catch(e){} }
@@ -399,9 +414,9 @@
           events: {
             onReady: function(e){
               window.heroYTPlayer = e.target;
-              try{ e.target.setVolume(30); e.target.unMute(); e.target.playVideo(); }catch(err){}
-              setTimeout(setHeroVolume, 400);
-              setTimeout(setHeroVolume, 1200);
+              try{ e.target.setVolume(30); e.target.mute(); e.target.playVideo(); }catch(err){}
+              setTimeout(function(){ try{ e.target.mute(); e.target.playVideo(); }catch(err){} }, 700);
+              setTimeout(function(){ try{ if(e.target.getPlayerState && e.target.getPlayerState() !== 1){ e.target.mute(); e.target.playVideo(); } }catch(err){} }, 1800);
             },
             onStateChange: function(e){ updatePlayingState(e.data); }
           }
@@ -409,8 +424,7 @@
         window.heroYTPlayer = heroPlayer;
       };
 
-      if(facade){ facade.addEventListener('click', playHero); }
-      if(playBtn){ playBtn.addEventListener('click', playHero); }
+      if(playBtn){ playBtn.addEventListener('click', toggleHero); }
       // fallback if API was ready before
       if(window.YT && YT.Player && document.getElementById('heroYoutube')){
         window.onYouTubeIframeAPIReady();
