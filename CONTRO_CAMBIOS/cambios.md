@@ -8,6 +8,7 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Sin frase amarilla en el CTA final** (`scripts/quitar_kicker_cta.py`, 34 HTML): se eliminó el kicker dorado que aparecía antes del título en las secciones CTA de todas las páginas. Verificado: `hasKicker: false` en Inicio, Empresas y artículos del blog.
 - **CTA final completamente centrado** (`styles-v2.css`, CSS `?v=6`): kicker, título, frase y botones quedaron alineados al centro en todas las páginas (antes algunas secciones los tenían a la izquierda). Verificado en Inicio, Planes, Sede, Contacto y Empresas: los centros del bloque, título y párrafo coinciden.
 - **CTA final unificado en todo el sitio** (`scripts/cta_dos_lineas.py`, 34 HTML, CSS `?v=5`): en todas las páginas el título grande quedó en **2 líneas exactas** (se simplificaron textos donde hacía falta) y la frase inferior en **1 línea centrada**. En móvil (`≤900 px`) ambos permiten envolver. Verificado en Empresas, Inicio, Planes y un artículo del blog: 2 líneas de título y 1 de párrafo.
 - **Iconos de “Explora las estancias” sin cuadro y más grandes** (`empresas.html`, CSS `?v=4`): se cambió `.about-num` por `.about-icon`, eliminando el recuadro azul y dejando solo el SVG en azul de marca, ampliado a 38 px. Verificado: 0 `.about-num`, fondo transparente e icono de 38 px.
