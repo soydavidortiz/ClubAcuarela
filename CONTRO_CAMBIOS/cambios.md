@@ -8,6 +8,7 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Tarjetas de Empresas con imagen y texto corregido** (`empresas.html`, `styles-v2.css`): se reemplazaron los 3 iconos SVG por fotos del proyecto a todo el ancho (eventos, crecimiento corporativo y alojamiento). Las tarjetas quedan blancas y coherentes, con etiqueta en azul (`strong`) y descripción en negro (`#151515`). Verificado: 3 tarjetas, 0 iconos, imagen = ancho de tarjeta.
 - **URLs limpias en la navegación** (`.htaccess`, 35 archivos HTML): se quitó la extensión `.html` de los 893 enlaces internos (`sede.html` → `sede`, `blog/articulo.html` → `blog/articulo`). El `.htaccess` reescribe esas rutas a sus archivos `.html`. Verificado: `/sede` y `/blog/nuevas-atracciones-en-acuarela-cajasan` cargan con su título correcto.
 - **Tarjetas de “En la sede” oscuras** (`styles-v2.css`): se cambiaron las tarjetas blancas por paneles translúcidos sobre el fondo oscuro, con título blanco y texto claro, igual que las tarjetas de “Cómo llegar”.
 - **Chips de ruta sin cortes** (`styles-v2.css`): se eliminó `white-space: nowrap` del título y del chip; el contenedor permite envolver y el chip tiene `max-width:100%` + `overflow-wrap:anywhere`, de modo que el texto completo (“30–40 min desde Bucaramanga”, “Opciones según horario”) se vea aunque la tarjeta sea estrecha. Verificado: sin desbordamiento en tarjetas ni en chips.

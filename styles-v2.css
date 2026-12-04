@@ -163,6 +163,12 @@ section{padding:clamp(4.5rem,9vw,9rem) 0}
 section.band:not(#noticias) .card.card-body.feature-image-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:2px;box-shadow:none}
 .feature-image-card h3{color:#fff}
 .feature-image-card p{color:rgba(255,255,255,.85)}
+/* Variante clara (Empresas): tarjeta blanca, etiqueta azul y descripción en negro */
+section.band:not(#noticias) .card.card-body.feature-image-card.feature-image-card--light{background:#fff;border:1px solid #e3efff}
+.feature-image-card--light h3{color:var(--ink-900)}
+.feature-image-card--light > p{color:#222}
+.feature-image-card--light .list-check li{color:#151515}
+.feature-image-card--light .list-check li strong{color:var(--blue-700)}
 
 /* ---------- 10. MOMENTOS (sección oscura: cambia el campo de color) ---------- */
 section.band:not(#noticias){background:var(--ink-900)}
