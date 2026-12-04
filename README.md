@@ -98,6 +98,6 @@ El histórico de ajustes visuales y funcionales está en [`CONTRO_CAMBIOS/cambio
 
 ## 🙌 Créditos
 
-**Diseño por Dpto Comunicaciones Cajasan — [www.cajasan.com](https://www.cajasan.com/)**
+**Diseño Javier David Valbuena Ortiz — Para Cajasan:  [www.cajasan.com](https://www.cajasan.com/)**
 
 Contenido y recursos de referencia: [clubacuarela.com](https://clubacuarela.com/) · [Cajasan](https://cajasan.com/).
