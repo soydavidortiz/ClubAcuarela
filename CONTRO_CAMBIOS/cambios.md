@@ -8,6 +8,8 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **URLs limpias en la navegación** (`.htaccess`, 35 archivos HTML): se quitó la extensión `.html` de los 893 enlaces internos (`sede.html` → `sede`, `blog/articulo.html` → `blog/articulo`). El `.htaccess` reescribe esas rutas a sus archivos `.html`. Verificado: `/sede` y `/blog/nuevas-atracciones-en-acuarela-cajasan` cargan con su título correcto.
+- **Tarjetas de “En la sede” oscuras** (`styles-v2.css`): se cambiaron las tarjetas blancas por paneles translúcidos sobre el fondo oscuro, con título blanco y texto claro, igual que las tarjetas de “Cómo llegar”.
 - **Chips de ruta sin cortes** (`styles-v2.css`): se eliminó `white-space: nowrap` del título y del chip; el contenedor permite envolver y el chip tiene `max-width:100%` + `overflow-wrap:anywhere`, de modo que el texto completo (“30–40 min desde Bucaramanga”, “Opciones según horario”) se vea aunque la tarjeta sea estrecha. Verificado: sin desbordamiento en tarjetas ni en chips.
 - **“Cómo llegar” ajustada para móvil** (`styles-v2.css`): se permite que el título y el chip de cada tarjeta se envuelvan (`flex-wrap: wrap`, sin `white-space: nowrap`), se reduce el tamaño del título de la sección y de la tipografía de listas, y el reel se limita al 100 % del ancho. Verificado: sin desbordamiento horizontal en las tarjetas.
 - **Tarjetas de ruta en 2 columnas en PC** (`sede.html`, `styles-v2.css`): se agruparon en `.route-cards-grid` con `grid-template-columns: repeat(2, minmax(0,1fr))` y se apilan en una sola columna en pantallas ≤1100 px (móvil/tablet). Verificado: en escritorio ambas comparten fila; en estrecho se apilan.

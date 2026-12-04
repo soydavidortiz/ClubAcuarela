@@ -83,7 +83,7 @@ Se recomienda servir con Apache (WAMP) para mantener las rutas relativas:
 
 1. Copiar/cargar el repositorio en `C:\wamp64\www\acuarela`.
 2. Iniciar WAMP.
-3. Abrir <http://localhost/acuarela/index.html>.
+3. Abrir <http://localhost/acuarela/> (URLs limpias: `/sede`, `/hotel`, `/blog/...` mediante `.htaccess`).
 4. Recargar con **Ctrl+F5** si ves estilos en caché.
 
 ## 📦 Medios y rendimiento

@@ -1,0 +1,13 @@
+# URLs limpias: /sede en lugar de /sede.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /acuarela/
+
+  # No reescribir archivos reales (CSS, JS, imágenes, videos) ni directorios
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Agregar .html a rutas sin extensión
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>

@@ -159,6 +159,10 @@ section{padding:clamp(4.5rem,9vw,9rem) 0}
 .feature-image-card:hover img{transform:scale(1.06)}
 .feature-image-card h3{padding:var(--s5) var(--s5) 0}
 .feature-image-card p{padding:0 var(--s5) var(--s5)}
+/* Tarjetas de "En la sede": mismos paneles oscuros que las rutas */
+section.band:not(#noticias) .card.card-body.feature-image-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:2px;box-shadow:none}
+.feature-image-card h3{color:#fff}
+.feature-image-card p{color:rgba(255,255,255,.85)}
 
 /* ---------- 10. MOMENTOS (sección oscura: cambia el campo de color) ---------- */
 section.band:not(#noticias){background:var(--ink-900)}
