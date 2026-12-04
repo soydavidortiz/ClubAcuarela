@@ -293,7 +293,13 @@ td{border-bottom:1px solid var(--sand-300)}
 .page-hero .kicker::before{background:var(--sun-400)}
 .table-wrap,.table-card,.card.table-wrap{border-radius:2px}
 th{background:var(--sand-200) !important;color:var(--ink-900) !important}
-.note,.notice,.info-box,[class*="note"]{border-radius:2px}
+/* Notas: sin caja amarilla, solo una línea editorial y texto legible */
+.note,.notice,.info-box,[class*="note"]{
+  background:transparent;border:0;border-top:1px solid var(--sand-300);border-radius:0;
+  padding:var(--s4) 0 0;margin-top:var(--s5);color:var(--text-soft)
+}
+.note strong,.notice strong,.info-box strong{color:var(--ink-900)}
+.note a,.notice a,.info-box a{color:var(--blue-700);font-weight:600}
 .btn,.navlinks .btn.nav-cta{font-family:var(--font-body)}
 @media (max-width:900px){.nav-item.has-sub > a{display:block}}
 

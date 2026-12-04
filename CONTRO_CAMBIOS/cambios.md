@@ -8,6 +8,7 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Notas sin cuadro amarillo en todo el sitio** (`styles-v2.css`): se eliminó el fondo/beige y borde amarillo de `.note`. Ahora son texto con una línea editorial superior, en `sede.html`, `camping.html` y `suites.html` (las 3 instancias existentes). Verificado: fondo transparente y borde superior `var(--sand-300)`.
 - **Tarjetas de “En la sede” con imagen** (`sede.html`, `styles-v2.css`): se eliminaron los iconos SVG y cada tarjeta muestra una foto del proyecto a todo el ancho (piscina, kayak/lago, tenis y bienestar), servida en WebP responsive (móvil/tablet/PC) con `<picture>`. Verificado: 4 tarjetas, 0 iconos, imagen = ancho de tarjeta.
 - **Repositorio público creado en GitHub**: `https://github.com/soydavidortiz/ClubAcuarela` (rama `main`, commit inicial `71da57e`, 1.194 archivos) con README nuevo (badges, imagen hero, páginas, sistema visual, estructura y créditos).
 - **CTA final de `hotel.html`: se quitó “Reserva” y se centró la frase** (`hotel.html`, `styles-v2.css`): eliminado el kicker “Reserva” y aplicado `text-align:center` al párrafo, alineado con el título y los botones.
