@@ -8,6 +8,8 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Tarjetas de “En la sede” con imagen** (`sede.html`, `styles-v2.css`): se eliminaron los iconos SVG y cada tarjeta muestra una foto del proyecto a todo el ancho (piscina, kayak/lago, tenis y bienestar), servida en WebP responsive (móvil/tablet/PC) con `<picture>`. Verificado: 4 tarjetas, 0 iconos, imagen = ancho de tarjeta.
+- **Repositorio público creado en GitHub**: `https://github.com/soydavidortiz/ClubAcuarela` (rama `main`, commit inicial `71da57e`, 1.194 archivos) con README nuevo (badges, imagen hero, páginas, sistema visual, estructura y créditos).
 - **CTA final de `hotel.html`: se quitó “Reserva” y se centró la frase** (`hotel.html`, `styles-v2.css`): eliminado el kicker “Reserva” y aplicado `text-align:center` al párrafo, alineado con el título y los botones.
 - **CTA final de `hotel.html` ajustado** (`hotel.html`, `styles-v2.css`): el título ahora va en 2 líneas exactas —“Vive la estadía de tus sueños” / “en Acuarela Cajasan”— y la frase baja queda en una sola línea (“Elige tu alojamiento, revisa temporada y asegura tu cupo en línea o por WhatsApp.”). Verificado: 2 líneas de título, 1 de párrafo.
 - **Galería de `hotel.html` reordenada** (`hotel.html`): se movió la foto aérea al hueco superior derecho y la última imagen subió a la segunda fila. La cuadrícula de 4 columnas pasó de 3 filas (con un hueco arriba a la derecha y una sola foto al final) a **2 filas completas**, sin espacios vacíos. Verificado por medición del grid.
