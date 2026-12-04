@@ -309,7 +309,15 @@ th{background:var(--sand-200) !important;color:var(--ink-900) !important}
 #como-llegar .route-title h3{white-space:nowrap;font-size:1.05rem}
 #como-llegar .route-tag{margin-top:0;white-space:nowrap;font-size:.72rem;padding:.2rem .5rem}
 #como-llegar .reel-media{height:auto;min-height:0;border:0;box-shadow:none;background:transparent;display:flex;align-items:center;justify-content:center}
-#como-llegar .reel-media video{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.32)}
+#como-llegar .reel-media video{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:2px;box-shadow:0 24px 60px rgba(0,0,0,.32)}
+/* Tarjetas de ruta integradas en la sección oscura */
+#como-llegar .route-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:2px;padding:var(--s5)}
+#como-llegar .route-title h3{color:#fff;font-size:1.12rem}
+#como-llegar .route-tag{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+#como-llegar .route-points li{color:rgba(255,255,255,.86);border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:var(--s3)}
+#como-llegar .route-points li:last-child{border-bottom:0;padding-bottom:0}
+#como-llegar .route-points li::before{background:var(--sun-400);box-shadow:none;width:7px;height:7px;top:.55rem}
+#como-llegar .route-points strong{color:#fff}
 .btn,.navlinks .btn.nav-cta{font-family:var(--font-body)}
 @media (max-width:900px){.nav-item.has-sub > a{display:block}}
 
