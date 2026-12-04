@@ -1,0 +1,345 @@
+/* ==========================================================================
+   ACUARELA · Capa visual v2
+   Se carga DESPUÉS de styles.css. No cambia contenido ni estructura:
+   solo tokens, tipografía, color, ritmo y componentes.
+   Dirección: "Orilla" — editorial cálido (arena + azul profundo), fotografía
+   grande, serif con carácter para títulos, cero ornamento (sin glass,
+   sin degradados decorativos, sin sombras en todo).
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  /* primitivos */
+  --sand-50:#fbf8f2; --sand-100:#f6f1e7; --sand-200:#ece4d3; --sand-300:#ddd2ba;
+  --ink-900:#0a2036; --ink-800:#0f2f4f; --ink-700:#1d4468; --ink-500:#4a6781;
+  --blue-700:#004aad; --blue-800:#003c8c; --sky-300:#8fd3ff; --sun-400:#f4b02a;
+
+  /* semánticos (sobrescriben los de styles.css) */
+  --bg:var(--sand-50); --bg-soft:var(--sand-100); --bg-aqua:var(--sand-100);
+  --surface:#fff; --surface-2:var(--sand-100); --card:#fff;
+  --text:var(--ink-900); --text-soft:#2c4660; --muted:var(--ink-500);
+  --line:var(--sand-300);
+  --brand:var(--blue-700); --brand-2:var(--blue-700); --brand-3:var(--sky-300); --deep:var(--ink-800);
+  --accent:var(--sun-400);
+  --shadow:none; --shadow-strong:none;
+  --radius:4px; --max:1280px;
+
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'Poppins',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+
+  /* escala 4/8 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px; --s10:144px;
+}
+
+/* ---------- 2. BASE ---------- */
+html{scroll-padding-top:84px}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:17px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.05;color:var(--text)}
+h2{font-size:clamp(2.1rem,4.2vw,3.6rem)}
+h3,.card h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+p,li{color:var(--text-soft)}
+.lead{font-size:1.15rem;color:var(--text-soft)}
+:focus-visible{outline:3px solid var(--blue-700);outline-offset:3px;border-radius:2px}
+.site-footer-new :focus-visible,.cta-full :focus-visible,.hero-slider :focus-visible{outline-color:#fff}
+::selection{background:var(--sun-400);color:var(--ink-900)}
+
+/* ---------- 3. BOTONES (planos, esquina recta, decidido una vez) ---------- */
+.btn{border-radius:2px;padding:1rem 1.6rem;font-weight:600;font-size:.95rem;letter-spacing:.01em;box-shadow:none;transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:none}
+.btn-primary,.navlinks a.btn-primary,.navlinks a.btn-primary:visited{background:var(--blue-700);color:#fff;border:1px solid var(--blue-700);box-shadow:none}
+.btn-primary:hover,.navlinks a.btn-primary:hover,.navlinks a.btn-primary:focus{background:var(--ink-900);border-color:var(--ink-900);color:#fff;box-shadow:none}
+.btn-secondary{background:transparent;color:var(--ink-900);border:1.5px solid var(--ink-900);box-shadow:none}
+.btn-secondary:hover{background:var(--ink-900);color:#fff}
+.btn-accent{background:var(--sun-400);color:var(--ink-900);border-color:var(--sun-400)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);backdrop-filter:none}
+
+/* ---------- 4. CABECERA ---------- */
+.site-header,.site-header.inner,.site-header.scrolled{background:var(--sand-50);backdrop-filter:none;border-bottom:1px solid var(--sand-200);box-shadow:none}
+.nav{padding:.7rem 0}
+.brand-logo{height:44px}
+.navlinks{gap:.1rem}
+.navlinks a{border-radius:2px;padding:.55rem .9rem;color:var(--ink-900);font-weight:500;font-size:.93rem;position:relative}
+.navlinks a:hover,.navlinks a.active{background:transparent;color:var(--blue-700)}
+.navlinks a:not(.btn):not(.nav-cta)::after{content:"";position:absolute;left:.9rem;right:.9rem;bottom:.2rem;height:2px;background:var(--sun-400);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.navlinks a:not(.btn):hover::after,.navlinks a.active::after{transform:scaleX(1)}
+.navlinks .btn.nav-cta{border-radius:2px;padding:.7rem 1.2rem;box-shadow:none;margin-left:.8rem}
+.sub-menu{background:var(--sand-50);backdrop-filter:none;border:1px solid var(--sand-300);border-radius:2px;box-shadow:none;padding:.4rem}
+.sub-menu a{border-radius:2px}
+.sub-menu a::after{display:none}
+.sub-menu a:hover,.sub-menu a.active{background:var(--sand-200);color:var(--ink-900)}
+
+/* ---------- 5. HERO HOME (editorial, alineado a la izquierda) ---------- */
+.hero-slider{min-height:100svh;margin-top:0}
+.hero-slider .slide{padding:9rem 0 9rem;align-items:flex-end}
+.hero-slider .slide::before{background:linear-gradient(180deg,rgba(6,22,40,.28) 0%,rgba(6,22,40,.05) 35%,rgba(6,22,40,.78) 100%)}
+.hero-slider .slide-video::before{background:linear-gradient(180deg,rgba(6,22,40,.0) 55%,rgba(6,22,40,.45) 100%)}
+.hero-content-min{align-items:flex-start;text-align:left;gap:0}
+.hero-content-min .hero-actions{justify-content:flex-start}
+.hero-content-min h1,.hero-content h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.8rem,7.4vw,6.6rem);line-height:.98;letter-spacing:-.035em;white-space:normal;max-width:14ch;color:#fff;text-shadow:none}
+.hero-content h1 span,.page-hero h1 span{color:var(--sun-400);font-style:italic;font-weight:500}
+.hero-content .lead,.page-hero .lead{color:#fff;font-size:1.2rem;text-shadow:none}
+.hero-content .btn-secondary{color:#fff;border-color:#fff}
+.hero-content .btn-secondary:hover{background:#fff;color:var(--ink-900)}
+/* Botones secundarios en cabeceras de página: blancos y legibles sobre foto oscura */
+.page-hero .btn-secondary{background:#fff;color:var(--ink-900);border-color:#fff;box-shadow:none}
+.page-hero .btn-secondary:hover{background:#eaf4ff;border-color:#eaf4ff;color:var(--ink-900)}
+.hero-content .btn-primary{background:var(--sun-400);border-color:var(--sun-400);color:var(--ink-900)}
+.hero-content .btn-primary:hover{background:#fff;border-color:#fff;color:var(--ink-900)}
+.slider-btn{border-radius:2px;background:transparent;border:1.5px solid #fff;backdrop-filter:none;box-shadow:none}
+.slider-btn:hover{background:#fff;color:var(--ink-900);transform:none}
+.slider-dots .dot{border-radius:0;height:3px;width:24px;background:rgba(255,255,255,.5)}
+.slider-dots .dot.active{width:56px;background:var(--sun-400)}
+.slider-progress{height:3px;background:rgba(255,255,255,.25)}
+.slider-progress span{background:var(--sun-400)}
+
+/* eyebrow y kicker: texto con regla, sin cápsula */
+.eyebrow,section .eyebrow{background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;padding:0;color:#fff;letter-spacing:.14em}
+section .eyebrow{color:var(--blue-700)}
+.kicker{display:flex;align-items:center;gap:.75rem;color:var(--blue-700);font-weight:600;letter-spacing:.16em;font-size:.78rem;margin-bottom:var(--s4)}
+.kicker::before{content:"";width:40px;height:2px;background:var(--sun-400);flex:none}
+.pill{background:transparent;border:0;border-radius:0;padding:0;color:var(--blue-700);font-weight:600;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:var(--s2)}
+
+/* ---------- 6. RITMO DE SECCIONES ---------- */
+section{padding:clamp(4.5rem,9vw,9rem) 0}
+.section-head{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--s6) var(--s8);align-items:end;margin-bottom:var(--s7)}
+.section-head p{font-size:1.05rem;color:var(--text-soft)}
+.band{background:var(--sand-200);border:0}
+
+/* ---------- 7. FRANJA DE CIFRAS (antes panel flotante de vidrio) ---------- */
+.impact-ribbon{margin-top:0;padding:0;background:var(--ink-900);color:#fff}
+.impact-ribbon .container{width:min(100% - 2.4rem,var(--max))}
+.impact-panel{background:transparent;backdrop-filter:none;border:0;border-radius:0;box-shadow:none;padding:var(--s9) 0;overflow:visible}
+.impact-panel::after{display:none}
+.impact-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:var(--s7) var(--s8);align-items:end}
+.impact-intro .kicker{color:var(--sky-300)}
+.impact-intro h2{color:#fff;font-size:clamp(2rem,3.6vw,3.2rem)}
+.impact-intro p{color:rgba(255,255,255,.85)}
+.impact-stats{gap:0;grid-template-columns:repeat(2,1fr)}
+.impact-item{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.25);border-radius:0;box-shadow:none;padding:var(--s5) var(--s5) var(--s5) 0}
+.impact-item strong{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,5vw,4.4rem);color:#fff;letter-spacing:-.03em;margin-bottom:var(--s2)}
+.impact-item span{color:rgba(255,255,255,.85);max-width:26ch}
+
+/* ---------- 8. BLOQUE VIVE ACUARELA ---------- */
+.section-glow{display:none}
+.feature-split,.feature{gap:var(--s8);align-items:center}
+.media-stack,.feature .media{border-radius:2px;border:0;box-shadow:none;min-height:560px;height:560px;background:var(--sand-200)}
+.media-feature{padding-bottom:0}
+.media-float{left:auto;right:calc(-1 * var(--s7));bottom:var(--s7);width:min(78%,340px);border-radius:2px;background:var(--sand-50);backdrop-filter:none;border:0;box-shadow:none;padding:var(--s5)}
+.media-float strong{font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--ink-900);margin-bottom:var(--s2);line-height:1.2}
+.media-float span{color:var(--text-soft);font-size:.95rem}
+.checks{gap:0;margin-top:var(--s5)}
+.checks li{padding:var(--s3) 0 var(--s3) 2.2rem;border-top:1px solid var(--sand-300);color:var(--text)}
+.checks li:last-child{border-bottom:1px solid var(--sand-300)}
+.checks li::before{border-radius:0;background:var(--sun-400);box-shadow:none;width:14px;height:2px;top:1.45rem}
+.list-check li::before{color:var(--blue-700)}
+/* Iconos en vez de cuadros numerados (Acerca del hotel) */
+.about-point{align-items:center;gap:var(--s5)}
+.about-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;color:var(--blue-700);background:transparent;border:0;border-radius:0;box-shadow:none}
+.about-icon svg{width:38px;height:38px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 9. EXPERIENCIAS (tarjetas de foto) ---------- */
+.card{border-radius:2px;border:0;box-shadow:none;background:var(--surface)}
+.experience-grid{gap:var(--s4);grid-auto-rows:300px}
+.experience-grid .card{border-radius:2px}
+.experience-grid .overlay{background:linear-gradient(180deg,rgba(6,22,40,0) 20%,rgba(6,22,40,.9) 100%);padding:var(--s5)}
+.experience-grid h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,2.2vw,2rem);color:#fff}
+.experience-grid .span-2 h3{font-size:clamp(2rem,3.4vw,3rem);max-width:14ch}
+.experience-grid p{color:rgba(255,255,255,.92)}
+.experience-grid .pill{background:transparent;border:0;color:var(--sun-400)}
+.tile-link .img{height:260px}
+.card-body{padding:var(--s5)}
+.card-body h3{font-size:1.5rem}
+/* Botones que cierran una tarjeta: separar del texto/listado anterior */
+.card.card-body > .btn{margin-top:var(--s5)}
+
+/* ---------- 10. MOMENTOS (sección oscura: cambia el campo de color) ---------- */
+section.band:not(#noticias){background:var(--ink-900)}
+section.band:not(#noticias) h2,section.band:not(#noticias) .kicker{color:#fff}
+section.band:not(#noticias) .kicker::before{background:var(--sun-400)}
+section.band:not(#noticias) .section-head p{color:rgba(255,255,255,.85)}
+.moments-track{gap:var(--s4)}
+.moments-track .shot{flex:0 0 340px;height:440px;border-radius:2px;border:0;box-shadow:none}
+.moments-track .shot::after{background:linear-gradient(180deg,transparent 55%,rgba(6,22,40,.8))}
+.tag-float{background:transparent;box-shadow:none;border-radius:0;color:#fff;padding:0;left:var(--s4);bottom:var(--s4);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
+
+/* ---------- 11. PLANEA TU VISITA ---------- */
+.journey-grid{gap:var(--s4)}
+.journey-card{border-radius:2px;box-shadow:none;min-height:520px}
+.journey-card::before{background:linear-gradient(180deg,rgba(6,22,40,.05) 0%,rgba(6,22,40,.25) 40%,rgba(6,22,40,.9) 100%)}
+.journey-content{padding:var(--s6)}
+.journey-num{font-family:var(--font-display);font-weight:500;font-size:4.5rem;color:rgba(255,255,255,.55);top:var(--s4);right:var(--s5)}
+.journey-content .pill{color:var(--sun-400);background:transparent;border:0}
+.journey-content h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1.08}
+.journey-content p{color:rgba(255,255,255,.92)}
+.journey-cta{background:transparent;border:0;border-bottom:2px solid var(--sun-400);border-radius:0;padding:0 0 4px;backdrop-filter:none;font-weight:600}
+
+/* ---------- 12. EMPRESAS ---------- */
+.grid.g-3 > .card.tile-link{background:var(--sand-100);border-radius:2px}
+.grid.g-3 > .card.tile-link .card-body{background:var(--sand-100)}
+
+/* ---------- 13. CTA FINAL ---------- */
+.cta-full{margin:0;min-height:560px}
+.cta-full-overlay{background:rgba(6,22,40,.68)}
+.cta-full-inner{padding-left:0;padding-right:0;text-align:left;max-width:var(--max);width:min(100% - 2.4rem,var(--max));color:#fff}
+.cta-full-inner h2{font-size:clamp(2.4rem,6vw,5.2rem);max-width:15ch;letter-spacing:-.03em;color:#fff}
+.cta-full-inner .kicker{color:var(--sun-400)}
+.cta-full-inner p{margin-left:0;color:#fff;max-width:56ch}
+/* Titular en 2 líneas y frase en 1 línea (CTA de hotel) */
+.cta-full-inner .cta-title-two-lines{max-width:none;white-space:nowrap}
+.cta-full-inner .cta-lead-single{max-width:none;white-space:nowrap;text-align:center}
+.cta-full-inner .hero-actions{justify-content:flex-start !important}
+.cta-full-inner .btn-primary{background:var(--sun-400);border-color:var(--sun-400);color:var(--ink-900)}
+.cta-full-inner .btn-primary:hover{background:#fff;border-color:#fff}
+.cta-full-inner .btn-secondary{background:transparent;border:1.5px solid #fff;color:#fff}
+.cta-full-inner .btn-secondary:hover{background:#fff;color:var(--ink-900)}
+
+/* ---------- 14. TESTIMONIOS (sin tarjeta: tipografía) ---------- */
+.quote{margin:0;background:transparent;border:0;border-top:2px solid var(--ink-900);border-radius:0;padding:var(--s5) 0 0}
+.quote p{font-family:var(--font-display);font-size:1.35rem;line-height:1.4;color:var(--ink-900);font-weight:500}
+.quote-head{margin-bottom:var(--s4)}
+.quote .avatar{border-radius:50%;background:var(--sand-200);color:var(--ink-900)}
+.quote-meta strong{color:var(--ink-900);font-weight:600}
+.quote-meta span{color:var(--muted)}
+
+/* ---------- 15. NOTICIAS ---------- */
+#noticias{background:var(--sand-100)}
+.post-card{background:transparent;border:0;border-radius:0;box-shadow:none}
+.post-card .img{border-radius:2px;overflow:hidden}
+.post-card .img img{transition:transform .6s ease}
+.post-card:hover .img img{transform:scale(1.04)}
+.post-card .chip{background:var(--sand-50);color:var(--ink-900);border-radius:0;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;box-shadow:none}
+.post-card .body{padding:var(--s4) 0 0}
+.post-card h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--ink-900)}
+.post-date{color:var(--muted);font-size:.82rem;letter-spacing:.06em}
+.read-more{color:var(--blue-700);font-weight:600}
+.social-cta{margin-top:var(--s7)}
+
+/* ---------- 16. PÁGINAS INTERNAS ---------- */
+.page-hero{min-height:62vh;padding:10rem 0 var(--s8)}
+.page-hero::before{background:linear-gradient(180deg,rgba(6,22,40,.35) 0%,rgba(6,22,40,.15) 35%,rgba(6,22,40,.85) 100%)}
+.page-hero h1{font-size:clamp(2.6rem,6.2vw,5.4rem);max-width:16ch;letter-spacing:-.03em;line-height:1}
+.breadcrumbs,.breadcrumbs a{color:#fff}
+table{border-collapse:collapse}
+th{background:var(--ink-900);color:#fff;font-weight:600;letter-spacing:.06em}
+td{border-bottom:1px solid var(--sand-300)}
+.tabs-nav button,.tabs-nav a{border-radius:2px}
+
+/* ---------- 17. PIE ---------- */
+.site-footer-new{background:var(--ink-900);color:#fff}
+.site-footer-new a,.site-footer-new p,.site-footer-new li{color:rgba(255,255,255,.88)}
+.site-footer-new h4{font-family:var(--font-body);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--sun-400)}
+.footer-cols{padding:var(--s9) 0 var(--s7)}
+.footer-social-row a{border-radius:2px;background:transparent;border:1px solid rgba(255,255,255,.35)}
+.footer-social-row a:hover{background:var(--sun-400);color:var(--ink-900);border-color:var(--sun-400)}
+.footer-bottom-bar{background:#06182a;border-top:0}
+.footer-logo{filter:brightness(0) invert(1)}
+
+/* ---------- 18. WHATSAPP ---------- */
+.wa-float{border-radius:50%;box-shadow:none;background:#1fa855}
+.wa-float:hover{background:#178a45}
+
+/* ---------- 19. RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .section-head{grid-template-columns:1fr}
+  .media-float{right:var(--s4);bottom:calc(-1 * var(--s5))}
+  .impact-layout{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .hero-slider .slide{padding:7rem 0 8rem}
+  .media-stack,.feature .media{min-height:380px;height:380px}
+  .journey-card{min-height:440px}
+  .impact-stats{grid-template-columns:1fr 1fr}
+  .moments-track .shot{flex-basis:260px;height:360px}
+  .cta-full{min-height:480px}
+}
+
+/* ---------- 20. MOVIMIENTO ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* ---------- 21. MENÚ MÓVIL ---------- */
+.nav-toggle{display:none;width:44px;height:44px;border:1.5px solid var(--ink-900);background:transparent;border-radius:2px;cursor:pointer;padding:0;position:relative}
+.nav-toggle span{position:absolute;left:11px;right:11px;height:2px;background:var(--ink-900);transition:transform .25s ease,opacity .2s ease}
+.nav-toggle span:nth-child(1){top:14px}.nav-toggle span:nth-child(2){top:21px}.nav-toggle span:nth-child(3){top:28px}
+.menu-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-open .nav-toggle span:nth-child(2){opacity:0}
+.menu-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav{flex-wrap:nowrap}
+  .navlinks{display:none;position:fixed;left:0;right:0;top:67px;bottom:0;background:var(--sand-50);flex-direction:column;align-items:stretch;gap:0;padding:var(--s5) 1.2rem var(--s7);overflow:auto;white-space:normal;width:auto}
+  .menu-open .navlinks{display:flex}
+  .navlinks > a,.nav-item > a{font-family:var(--font-display);font-size:1.7rem;font-weight:600;padding:var(--s3) 0;border-bottom:1px solid var(--sand-300)}
+  .navlinks a:not(.btn)::after{display:none}
+  .nav-item{display:block}
+  .sub-menu{position:static;display:flex;border:0;background:transparent;padding:0 0 var(--s2) var(--s4)}
+  .sub-menu a{font-size:1.05rem;padding:.4rem 0;border:0;font-family:var(--font-body);font-weight:500}
+  .navlinks .btn.nav-cta{margin:var(--s5) 0 0;padding:1.1rem;text-align:center;justify-content:center}
+  body.menu-open{overflow:hidden}
+}
+
+/* ---------- 22. AJUSTES TRAS REVISIÓN ---------- */
+.page-hero .kicker,.page-hero .eyebrow{color:var(--sun-400)}
+.page-hero .kicker::before{background:var(--sun-400)}
+.table-wrap,.table-card,.card.table-wrap{border-radius:2px}
+th{background:var(--sand-200) !important;color:var(--ink-900) !important}
+.note,.notice,.info-box,[class*="note"]{border-radius:2px}
+.btn,.navlinks .btn.nav-cta{font-family:var(--font-body)}
+@media (max-width:900px){.nav-item.has-sub > a{display:block}}
+
+/* ---------- 23. TARIFAS SOBRE FONDO OSCURO (mismo estilo en todas las tablas) ---------- */
+section.band:not(#noticias) .pricing-panel,
+section.band:not(#noticias) .card.card-body:has(.pricing){background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow-x:auto}
+section.band:not(#noticias) .card.card-body:has(.pricing) h3{color:#fff;margin:0 0 var(--s4);font-family:var(--font-display);font-size:1.5rem}
+section.band:not(#noticias) .card.card-body:has(.pricing) p.small{color:rgba(255,255,255,.65)}
+section.band:not(#noticias) .pricing{width:100%;min-width:680px;border:0;border-collapse:collapse;background:transparent;border-radius:0;color:#fff}
+section.band:not(#noticias) .pricing th{
+  background:transparent !important;color:rgba(255,255,255,.72) !important;
+  font-family:var(--font-body);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  text-align:left;padding:0 var(--s4) var(--s4);border:0;border-bottom:1px solid rgba(255,255,255,.32);white-space:nowrap
+}
+section.band:not(#noticias) .pricing td{
+  background:transparent;color:#fff;font-family:var(--font-body);font-size:1rem;
+  padding:calc(var(--s4) + 4px) var(--s4);border:0;border-bottom:1px solid rgba(255,255,255,.13);
+  font-variant-numeric:tabular-nums;white-space:nowrap
+}
+section.band:not(#noticias) .pricing tbody tr:last-child td{border-bottom:0}
+section.band:not(#noticias) .pricing tbody tr:hover td{background:rgba(255,255,255,.045)}
+section.band:not(#noticias) .pricing td:first-child{font-weight:600;color:var(--sun-400)}
+.pricing-note{margin:var(--s4) 0 0;color:rgba(255,255,255,.62);font-size:.82rem;line-height:1.5}
+.pricing-info{display:grid;grid-template-columns:1fr 1fr;margin-top:var(--s7);border-top:1px solid rgba(255,255,255,.22)}
+.pricing-info-item{padding:var(--s5) var(--s6) 0 0}
+.pricing-info-item + .pricing-info-item{border-left:1px solid rgba(255,255,255,.22);padding-left:var(--s6)}
+.pricing-info-label{display:block;margin-bottom:var(--s2);color:var(--sun-400);font-family:var(--font-body);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.pricing-info-item p{margin:0;color:rgba(255,255,255,.88);font-size:.96rem;line-height:1.65;max-width:62ch}
+/* Diferenciar visualmente cada tabla de tarifas: panel tenue + línea de acento */
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing){
+  --tone:var(--sky-300);
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.12);
+  border-top:3px solid var(--tone);
+  border-radius:2px;
+  padding:var(--s5);
+  overflow-x:visible
+}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing) h3{color:var(--tone)}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing):nth-child(1){--tone:#8fd3ff}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing):nth-child(2){--tone:#7db1ff}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing):nth-child(3){--tone:#ffffff}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing):nth-child(4){--tone:#ff9470}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing):nth-child(5){--tone:#b9a6f5}
+section.band:not(#noticias) .grid.g-2 > .card.card-body:has(.pricing):nth-child(6){--tone:#f6a6c2}
+/* Tablas de 2–3 columnas dentro de rejillas: caben sin scroll horizontal */
+section.band:not(#noticias) .grid .pricing{min-width:0}
+section.band:not(#noticias) .grid .pricing th,
+section.band:not(#noticias) .grid .pricing td{padding-left:var(--s3);padding-right:var(--s3)}
+section.band:not(#noticias) .grid .pricing-panel,
+section.band:not(#noticias) .grid .card.card-body:has(.pricing){overflow-x:visible}
+@media (max-width:760px){
+  .pricing-info{grid-template-columns:1fr}
+  .pricing-info-item{padding-right:0}
+  .pricing-info-item + .pricing-info-item{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding-left:0;margin-top:var(--s5)}
+}

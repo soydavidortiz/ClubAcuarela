@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "inicio",
+    "hotel",
+    "sede-recreacional",
+    "lago",
+    "empresas",
+    "plan-dia",
+    "contacto"
+  ],
+  "counts_by_page": {
+    "inicio": 86,
+    "hotel": 149,
+    "sede-recreacional": 126,
+    "lago": 65,
+    "empresas": 48,
+    "plan-dia": 70,
+    "contacto": 18
+  },
+  "unique_total": 367
+}
