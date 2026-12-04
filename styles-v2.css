@@ -468,3 +468,10 @@ section.band:not(#noticias) .grid .card.card-body:has(.pricing){overflow-x:visib
   .pricing-info-item{padding-right:0}
   .pricing-info-item + .pricing-info-item{border-left:0;border-top:1px solid rgba(255,255,255,.22);padding-left:0;margin-top:var(--s5)}
 }
+
+/* ---------- 25. SLIDER: PORTADA PERSONALIZADA DEL VIDEO ---------- */
+.video-facade{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(6,22,40,.18) 0%,rgba(6,22,40,.38) 100%);transition:opacity .35s ease,visibility .35s ease;cursor:pointer}
+.video-facade.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.video-play{display:inline-flex;align-items:center;gap:.65rem;padding:.85rem 1.4rem;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;background:rgba(255,255,255,.08);backdrop-filter:blur(6px);color:#fff;font:inherit;font-weight:600;font-size:.95rem;letter-spacing:.02em;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease}
+.video-play:hover{background:#fff;color:var(--ink-900);border-color:#fff;transform:translateY(-2px)}
+.video-play svg{width:16px;height:16px;display:block}

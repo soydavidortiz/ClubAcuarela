@@ -6,7 +6,7 @@
   <title>Acuarela Cajasan | Naturaleza, lago y descanso en la Mesa de los Santos</title>
   <meta name="description" content="Vive Acuarela Cajasan: hotel, camping, lago, aquaparque, planes todo incluido y experiencias en la Mesa de los Santos. Reserva tu escapada.">
   <link rel="stylesheet" href="styles.css?v=video2">
-  <link rel="stylesheet" href="styles-v2.css?v=11">
+  <link rel="stylesheet" href="styles-v2.css?v=12">
 </head>
 <body>
   <header class="site-header inner" id="siteHeader">
@@ -37,8 +37,14 @@
       <div class="slide active slide-video">
         <div class="slide-bg slide-bg-video">
           <div class="video-cover">
-            <iframe id="heroYoutube" src="https://www.youtube.com/embed/cO-kauPU5OY?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&loop=1&playlist=cO-kauPU5OY&enablejsapi=1" title="Video Acuarela Cajasan" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+            <iframe id="heroYoutube" src="https://www.youtube.com/embed/cO-kauPU5OY?autoplay=1&mute=0&controls=1&rel=0&playsinline=1&enablejsapi=1" title="Video Acuarela Cajasan" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
+        </div>
+        <div class="video-facade" id="heroVideoFacade">
+          <button type="button" class="video-play" id="heroVideoPlay" aria-label="Reproducir el video de Acuarela">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <span>Reproducir video</span>
+          </button>
         </div>
       </div>
       <div class="slide">
@@ -350,10 +356,27 @@
   <script>
     (function(){
       var heroPlayer;
+      var facade = document.getElementById('heroVideoFacade');
+      var playBtn = document.getElementById('heroVideoPlay');
       window.heroVideoIsPlaying = false;
+
+      function hideFacade(){ if(facade) facade.classList.add('is-hidden'); }
+      function showFacade(){ if(facade) facade.classList.remove('is-hidden'); }
+
+      function playHero(e){
+        if(e){ e.preventDefault(); e.stopPropagation(); }
+        try{
+          if(heroPlayer && typeof heroPlayer.setVolume === 'function'){ heroPlayer.setVolume(30); }
+          if(heroPlayer && typeof heroPlayer.unMute === 'function'){ heroPlayer.unMute(); }
+          if(heroPlayer && typeof heroPlayer.playVideo === 'function'){ heroPlayer.playVideo(); }
+        }catch(err){}
+        hideFacade();
+      }
+
       function updatePlayingState(state){
         var playing = (state === 1 || state === 3); // PLAYING or BUFFERING
         window.heroVideoIsPlaying = !!playing;
+        if (playing) hideFacade();
         if (typeof window.heroSliderSync === 'function') window.heroSliderSync();
         if (state === 0 && typeof window.heroSliderNext === 'function') { window.heroSliderNext(); } // ended
       }
@@ -365,7 +388,9 @@
       }
       window.heroPauseVideo = function(){
         try{ if(heroPlayer && typeof heroPlayer.pauseVideo === 'function') heroPlayer.pauseVideo(); }catch(e){}
+        showFacade();
       };
+      window.heroShowFacade = showFacade;
       window.onYouTubeIframeAPIReady = function(){
         var prev = window._prevYTReady;
         if(typeof prev === 'function'){ try{ prev(); }catch(e){} }
@@ -383,6 +408,9 @@
         });
         window.heroYTPlayer = heroPlayer;
       };
+
+      if(facade){ facade.addEventListener('click', playHero); }
+      if(playBtn){ playBtn.addEventListener('click', playHero); }
       // fallback if API was ready before
       if(window.YT && YT.Player && document.getElementById('heroYoutube')){
         window.onYouTubeIframeAPIReady();
