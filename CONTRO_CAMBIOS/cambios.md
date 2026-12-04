@@ -8,6 +8,7 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Sidebar de artículos modernizada** (`styles-v2.css`, CSS `?v=11`): se quitaron las cajas beige de los enlaces. Ahora “Más artículos” y “Explora Acuarela” usan etiquetas en mayúsculas con línea dorada, listas limpias separadas por líneas finas y flechas doradas con hover. Verificado: enlaces con fondo transparente y separadores `var(--sand-300)`.
 - **Rediseño visual de las páginas de artículo** (`styles-v2.css`, CSS `?v=10`): hero sin caja glass (título blanco sobre foto con degradado fuerte), breadcrumb y chips legibles, tarjeta de artículo blanca con tipografía editorial, títulos con separador, caja destacada con acento dorado, cita grande serif, figuras con sombra y sidebar renovada (tarjeta de CTA en azul con botón dorado). Añadida una figura con vista aérea en el artículo “Acuarela se pinta de azul”. Verificado: hero alineado al contenedor (19 px) y figura cargando.
 - **Tarjetas del blog con cuerpo blanco** (`styles-v2.css`, CSS `?v=9`): debajo de cada foto el fondo ahora es blanco, con título y texto en negro, fecha oscura y “Leer artículo” en amarillo. Verificado: cuerpo `rgb(255,255,255)`, texto `rgb(38,38,38)` y enlace `rgb(244,176,42)`.
 - **Imágenes faltantes del blog corregidas** (`scripts/reemplazar_imagenes_blog.py`, 16 HTML): 13 fotos referenciadas no existían en `assets/`; se reemplazaron por imágenes disponibles del proyecto (eventos, naturaleza, piscina, hospedaje, empresarial). Verificado: imágenes de la portada cargando.
