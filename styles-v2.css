@@ -206,6 +206,10 @@ section.band:not(#noticias) .section-head p{color:rgba(255,255,255,.85)}
 /* Titular en 2 líneas y frase en 1 línea (CTA de hotel) */
 .cta-full-inner .cta-title-two-lines{max-width:none;white-space:nowrap}
 .cta-full-inner .cta-lead-single{max-width:none;white-space:nowrap;text-align:center}
+@media (max-width:900px){
+  .cta-full-inner .cta-title-two-lines{white-space:normal;max-width:100%}
+  .cta-full-inner .cta-lead-single{white-space:normal;max-width:56ch;margin-left:auto;margin-right:auto}
+}
 .cta-full-inner .hero-actions{justify-content:flex-start !important}
 .cta-full-inner .btn-primary{background:var(--sun-400);border-color:var(--sun-400);color:var(--ink-900)}
 .cta-full-inner .btn-primary:hover{background:#fff;border-color:#fff}
