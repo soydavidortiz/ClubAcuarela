@@ -215,6 +215,13 @@ section.band:not(#noticias) .section-head p{color:rgba(255,255,255,.85)}
 .cta-full-inner .btn-primary:hover{background:#fff;border-color:#fff}
 .cta-full-inner .btn-secondary{background:transparent;border:1.5px solid #fff;color:#fff}
 .cta-full-inner .btn-secondary:hover{background:#fff;color:var(--ink-900)}
+/* CTA final: todo centrado */
+.cta-full-inner{text-align:center}
+.cta-full-inner .kicker{justify-content:center}
+.cta-full-inner .cta-full-content{justify-items:center;text-align:center}
+.cta-full-inner .hero-actions{justify-content:center !important}
+.cta-full-inner h2{margin-left:auto;margin-right:auto}
+.cta-full-inner p{margin-left:auto;margin-right:auto}
 
 /* ---------- 14. TESTIMONIOS (sin tarjeta: tipografía) ---------- */
 .quote{margin:0;background:transparent;border:0;border-top:2px solid var(--ink-900);border-radius:0;padding:var(--s5) 0 0}
