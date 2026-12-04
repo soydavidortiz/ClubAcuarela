@@ -8,6 +8,7 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Iconos de “Explora las estancias” sin cuadro y más grandes** (`empresas.html`, CSS `?v=4`): se cambió `.about-num` por `.about-icon`, eliminando el recuadro azul y dejando solo el SVG en azul de marca, ampliado a 38 px. Verificado: 0 `.about-num`, fondo transparente e icono de 38 px.
 - **Listas de Empresas con el mismo ancho que el texto superior** (`styles-v2.css`, CSS `?v=3`): se añadió padding lateral de 24 px a `.feature-image-card .list-check`, de modo que las viñetas no llegan al borde y su ancho coincide con el párrafo. Verificado: párrafo y lista comparten los mismos márgenes (20→419 px).
 - **Cuerpo de tarjetas de Empresas en blanco** (`styles-v2.css`, 35 HTML): se aseguró la variante clara de las tarjetas (fondo blanco, título oscuro, etiqueta azul y descripción `#151515`) y se subió el versionado a `styles-v2.css?v=2` para forzar la recarga del CSS en caché. Verificado: las 3 tarjetas con fondo `rgb(255,255,255)` y texto `rgb(21,21,21)`.
 - **Tarjetas de Empresas con imagen y texto corregido** (`empresas.html`, `styles-v2.css`): se reemplazaron los 3 iconos SVG por fotos del proyecto a todo el ancho (eventos, crecimiento corporativo y alojamiento). Las tarjetas quedan blancas y coherentes, con etiqueta en azul (`strong`) y descripción en negro (`#151515`). Verificado: 3 tarjetas, 0 iconos, imagen = ancho de tarjeta.
