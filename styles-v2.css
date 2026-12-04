@@ -300,6 +300,11 @@ th{background:var(--sand-200) !important;color:var(--ink-900) !important}
 }
 .note strong,.notice strong,.info-box strong{color:var(--ink-900)}
 .note a,.notice a,.info-box a{color:var(--blue-700);font-weight:600}
+/* Cómo llegar: texto legible y tarjetas sin franja azul ni iconos */
+#como-llegar .meta{color:rgba(255,255,255,.88)}
+#como-llegar .meta strong{color:var(--sun-400)}
+#como-llegar .route-card::before{display:none}
+#como-llegar .route-icon{display:none}
 .btn,.navlinks .btn.nav-cta{font-family:var(--font-body)}
 @media (max-width:900px){.nav-item.has-sub > a{display:block}}
 
