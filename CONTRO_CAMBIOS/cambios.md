@@ -8,6 +8,8 @@ Las capturas generadas durante la revisión están en `capturas/<fecha>/`.
 
 ## 2026-12-04
 
+- **Tarjetas del blog con cuerpo blanco** (`styles-v2.css`, CSS `?v=9`): debajo de cada foto el fondo ahora es blanco, con título y texto en negro, fecha oscura y “Leer artículo” en amarillo. Verificado: cuerpo `rgb(255,255,255)`, texto `rgb(38,38,38)` y enlace `rgb(244,176,42)`.
+- **Imágenes faltantes del blog corregidas** (`scripts/reemplazar_imagenes_blog.py`, 16 HTML): 13 fotos referenciadas no existían en `assets/`; se reemplazaron por imágenes disponibles del proyecto (eventos, naturaleza, piscina, hospedaje, empresarial). Verificado: imágenes de la portada cargando.
 - **Portada del blog en `/blog/`** (`blog/index.html`, `scripts/crear_portada_blog.py`): se creó la portada que faltaba dentro de la carpeta `blog/`, generada desde `blog.html` con rutas ajustadas (`../assets`, artículos relativos). Ahora `http://localhost/acuarela/blog/` (y `/blog`) muestra el listado con los 26 artículos en lugar del índice de directorio de Apache. Verificado: 22 tarjetas en el listado, imágenes cargadas y enlaces a artículos funcionando.
 - **Sin frase amarilla en el CTA final** (`scripts/quitar_kicker_cta.py`, 34 HTML): se eliminó el kicker dorado que aparecía antes del título en las secciones CTA de todas las páginas. Verificado: `hasKicker: false` en Inicio, Empresas y artículos del blog.
 - **CTA final completamente centrado** (`styles-v2.css`, CSS `?v=6`): kicker, título, frase y botones quedaron alineados al centro en todas las páginas (antes algunas secciones los tenían a la izquierda). Verificado en Inicio, Planes, Sede, Contacto y Empresas: los centros del bloque, título y párrafo coinciden.

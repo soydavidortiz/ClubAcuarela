@@ -240,6 +240,15 @@ section.band:not(#noticias) .section-head p{color:rgba(255,255,255,.85)}
 .post-card .chip{background:var(--sand-50);color:var(--ink-900);border-radius:0;font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;box-shadow:none}
 .post-card .body{padding:var(--s4) 0 0}
 .post-card h3{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--ink-900)}
+/* Blog sobre fondo oscuro: cuerpo blanco y texto negro */
+section.band:not(#noticias) .post-card{overflow:hidden;border-radius:2px}
+section.band:not(#noticias) .post-card .body{background:#fff;padding:var(--s4) var(--s4) var(--s5)}
+section.band:not(#noticias) .post-card h3{color:var(--ink-900)}
+section.band:not(#noticias) .post-card p{color:#262626}
+section.band:not(#noticias) .post-card .post-date{color:#262626}
+section.band:not(#noticias) .post-card .read-more{color:var(--sun-400)}
+section.band:not(#noticias) .post-card .read-more span{background:rgba(10,32,54,.08);color:var(--ink-900)}
+section.band:not(#noticias) .post-card .chip{background:var(--sun-400);color:var(--ink-900)}
 .post-date{color:var(--muted);font-size:.82rem;letter-spacing:.06em}
 .read-more{color:var(--blue-700);font-weight:600}
 .social-cta{margin-top:var(--s7)}
